@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sepet hediyesi</title>
+<meta name="claude:search" content="Hardline Nutrition sepet hediyesi kampanya sayfası. Ziyaretçi sepet tutarını yazar, hangi hediye grubundan kaç adet seçebileceğini ve sonraki seviyeye ne kadar kaldığını görür. Kırmızı üst bölüm, dört seviyeli hediye tablosu ve ürün görselleri içerir.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700&family=Teko:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#191919,#f4f4f4);--soft:light-dark(#595959,#b5b5b5);--line:light-dark(#dedede,#3a3a3a);--red:#d61f16}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Roboto Condensed","Arial Narrow",Arial,sans-serif;overflow-x:clip}
+header,.hero,main,footer{padding-inline:max(16px,calc((100vw - 1160px)/2))}
+header{background:#191919;padding-block:12px}
+header img{display:block;height:46px}
+h1,h2,.num{font-family:Teko,"Arial Narrow",Impact,sans-serif;font-weight:600;line-height:1;margin:0}
+h1{font-size:clamp(40px,6vw,56px);text-wrap:balance}
+h2{font-size:34px}
+p{margin:0}
+
+.hero{background:var(--red);color:#fff;padding-block:clamp(24px,4vw,44px) clamp(28px,4vw,48px)}
+.hero>p{max-width:60ch;margin-top:6px;font-size:18px}
+.ask{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;margin:24px 0 20px}
+.ask label{display:block;font-weight:700;margin-bottom:6px}
+.box{display:flex;align-items:center;background:#fff;color:#191919;width:220px;padding-right:14px;font-weight:700}
+.box input{flex:1;border:0;background:none;color:inherit;font:600 34px/1 Teko,"Arial Narrow",sans-serif;padding:10px 0 6px 14px;height:56px;outline:0}
+.box:focus-within{outline:3px solid #191919;outline-offset:2px}
+#say{flex:1 1 320px;font-size:19px;line-height:1.35}
+#say b{display:block;font-size:22px}
+
+table{width:100%;border-collapse:collapse;background:#fff;color:#191919;table-layout:fixed}
+th,td{padding:0;text-align:center;border-bottom:1px solid #dedede}
+tr:last-child>*{border-bottom:0}
+thead th:first-child,tbody th{width:36%;text-align:left;padding:12px 16px;font-weight:500;line-height:1.3}
+tbody th b{display:block;font-size:19px}
+thead button{width:100%;min-height:60px;border:0;background:none;color:inherit;font:inherit;line-height:1.1;cursor:pointer;padding:8px 2px}
+thead button .num{display:block;font-size:28px}
+button:focus-visible{outline:3px solid #191919;outline-offset:-4px}
+td .num{font-size:40px;padding-top:6px;display:block}
+td.no{color:#767676}
+.on{background:#191919;color:#fff}
+td.on.no{color:#a5a5a5}
+
+main{padding-block:12px 40px}
+section{padding-block:32px 8px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 24px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.top p{color:var(--soft)}
+.get{font-weight:700;font-size:18px}
+.top .get.yes{color:light-dark(#c41a12,#ff7a70)}
+ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:20px 14px}
+li{line-height:1.25}
+.pic{position:relative;background:#fff;aspect-ratio:1;display:grid;place-items:center;padding:10px;margin-bottom:8px;border:1px solid var(--line)}
+.pic img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain}
+.pic span{color:#595959;font-size:15px;text-align:center}
+li small{display:block;color:var(--soft);font-size:15px}
+.code{display:none}.codes .code{display:block}
+footer{border-top:1px solid var(--line);padding-block:20px 32px}
+footer label{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+footer input{width:20px;height:20px;accent-color:var(--red)}
+
+@media(max-width:640px){
+ header img{height:38px}
+ table,thead,tbody{display:block}
+ tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid #dedede}
+ tr:last-child{border:0}
+ th,td{border:0}
+ thead th:first-child{display:none}
+ tbody th{grid-column:1/-1;width:auto;padding:10px 12px 4px}
+ thead button .num{font-size:25px}
+ ul{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:18px 10px}
+ li{font-size:16px}
+}
+</style>
+</head>
+<body>
+<header><img src="img/logo.svg" alt="Hardline Nutrition"></header>
+<div class="hero">
+  <h1>Sepet tutarına göre hediyeni seç</h1>
+  <p>Sepetin büyüdükçe hediyen de artar. Ulaştığın seviyede tek bir gruptan hediye seçersin.</p>
+  <div class="ask">
+    <div><label for="sum">Sepet tutarın</label>
+    <div class="box"><input id="sum" inputmode="numeric" autocomplete="off" maxlength="7" value="4.000"><span>TL</span></div></div>
+    <p id="say" aria-live="polite"></p>
+  </div>
+  <table>
+    <thead><tr id="head"><th scope="col">Hediye grubu</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+<main id="groups"></main>
+<footer><label for="codes"><input type="checkbox" id="codes"> Stok kodlarını göster</label></footer>
+<script>
+{
+// Kampanya kurgusu: eşikler, adetler ve ürünler yalnızca buradan değiştirilir.
+const TIERS=[1750,3500,7000,10000];
+// qty: her eşikte bu gruptan verilen adet (0 = bu seviyede yok)
+// items: [stok kodu, ürün, çeşit/gramaj]
+const GROUPS=[
+ {name:'Tek kullanımlık ürünler',also:'Huni ve pillbox dahil',qty:[1,2,4,8],items:[
+  ['102200','Magnesium Liquid 250 mg','30 ml'],
+  ['304007','L-Karnitin Matrix 3000 mg','Limon, 30 ml'],
+  ['304010','L-Karnitin Matrix 3000 mg','Şeftali, 30 ml'],
+  ['400401','Progainer','Çikolata, 100 gr'],
+  ['400402','Progainer','Çilek, 100 gr'],
+  ['400403','Progainer','Muz, 100 gr'],
+  ['701301','Whey 3Matrix','Çikolata, 30 gr'],
+  ['701302','Whey 3Matrix','Çilek, 30 gr'],
+  ['701303','Whey 3Matrix','Muz, 30 gr'],
+  ['701319','Whey 3Matrix','Kurabiye, 30 gr'],
+  ['502006','NOX2','Yeşil elma, 36 gr'],
+  ['503024','Prex','Kola, 30 ml'],
+  ['503114','Prex','Portakal, 30 ml'],
+  ['605007','Caffeine 200 mg Liquid','Limon, 30 ml'],
+  ['801400','Hardline Huni','Siyah'],
+  ['807400','Hardline Pillbox','']]},
+ {name:'Shaker',also:'Anahtarlık ve bileklik dahil',qty:[0,1,2,4],items:[
+  ['801070','Shaker','Kırmızı'],
+  ['801071','Shaker','Siyah'],
+  ['801073','Shaker','Turuncu'],
+  ['801074','Shaker','Lacivert'],
+  ['801075','Shaker','Yeşil'],
+  ['801077','Shaker','Pembe'],
+  ['801078','Shaker','Sarı'],
+  ['801171','Shaker Güç Elinde','Siyah'],
+  ['802000','3D Maskotlu Anahtarlık',''],
+  ['807700','Hardline İnce Bileklik','']]},
+ {name:'Çanta ve tekstil',also:'Çanta, havlu, buff, şapka',qty:[0,0,1,2],items:[
+  ['803100','Askılı Çanta',''],
+  ['805071','Havlu','Siyah'],
+  ['807000','Buff','Kırmızı'],
+  ['807100','Buff','Maskotlu'],
+  ['807300','Amerikan Beyzbol Şapkası','']]},
+ {name:'Büyük hediyeler',also:'Büyük boy ürün, hoodie, ölçü kaşığı, kitap',qty:[0,0,0,1],items:[
+  ['200514','Arginine Fusion','Portakal, 130 gr'],
+  ['201524','BCAA Glutamine','Kola, 115 gr'],
+  ['304407','L-Karnitin Matrix 3000 mg','Limon, 7 adet 30 ml'],
+  ['504014','Prex','Portakal, 125 gr'],
+  ['504024','Prex','Kola, 140 gr'],
+  ['601200','Kreatin Mikronize','Aromasız, 120 gr'],
+  ['701001','Whey 3Matrix','Çikolata, 210 gr'],
+  ['701005','Whey 3Matrix','Limon cheesecake, 210 gr'],
+  ['800294','Hardline Kolsuz Hoodie','M beden'],
+  ['801200','Dijital Ölçü Kaşığı','Lazer logolu'],
+  ['801300','Dijital Ölçü Kaşığı','Renkli logolu'],
+  ['820000','Hardline Academy','Temel Bilimler Kitabı']]}
+];
+const NO_IMAGE=['504024'];
+
+const $=i=>document.getElementById(i),tl=n=>n.toLocaleString('tr-TR'),sum=$('sum');
+$('head').insertAdjacentHTML('beforeend',TIERS.map((t,i)=>`<th scope="col" data-c="${i}"><button type="button" data-t="${t}"><span class="num">${tl(t)}</span>TL üzeri</button></th>`).join(''));
+$('rows').innerHTML=GROUPS.map(g=>`<tr><th scope="row"><b>${g.name}</b>${g.also}</th>${g.qty.map((q,i)=>`<td data-c="${i}" class="${q?'':'no'}">${q?`<span class="num">${q}</span>adet`:'<span aria-label="Bu seviyede yok">–</span>'}</td>`).join('')}</tr>`).join('');
+$('groups').innerHTML=GROUPS.map(g=>`<section><div class="top"><div><h2>${g.name}</h2><p>${g.also}</p></div><p class="get"></p></div><ul>${g.items.map(([c,n,v])=>`<li><div class="pic">${NO_IMAGE.includes(c)?'<span>Görsel yakında</span>':`<img src="img/${c}.webp" alt="" loading="lazy">`}</div><b>${n}</b>${v?`<small>${v}</small>`:''}<small class="code">Stok kodu: ${c}</small></li>`).join('')}</ul></section>`).join('');
+
+const value=()=>+sum.value.replace(/\D/g,'')||0;
+function show(){
+ const v=value();let at=-1;TIERS.forEach((t,i)=>{if(v>=t)at=i});
+ document.querySelectorAll('[data-c]').forEach(e=>e.classList.toggle('on',+e.dataset.c===at));
+ document.querySelectorAll('thead button').forEach((b,i)=>b.setAttribute('aria-pressed',i===at));
+ const next=TIERS[at+1],n=at<0?0:GROUPS.filter(g=>g.qty[at]).length;
+ const now=at<0?'Henüz hediye seviyesinde değilsin.':n>1?`${tl(TIERS[at])} TL seviyesindesin: ${n} gruptan birini seç.`:`${tl(TIERS[at])} TL seviyesindesin: 1 hediye seç.`;
+ $('say').innerHTML=`<b>${now}</b>${next?`${tl(next-v)} TL daha eklersen ${tl(next)} TL seviyesine geçersin.`:'En yüksek hediye seviyesine ulaştın.'}`;
+ document.querySelectorAll('.get').forEach((e,i)=>{const q=at<0?0:GROUPS[i].qty[at];e.classList.toggle('yes',!!q);
+  e.textContent=q?`Bu gruptan ${q} adet seçebilirsin`:`${tl(TIERS[GROUPS[i].qty.findIndex(Boolean)])} TL üzeri sepetlerde`});
+}
+const format=()=>{const v=value();sum.value=v?tl(v):'';show()};
+const codes=()=>document.body.classList.toggle('codes',$('codes').checked);
+sum.addEventListener('input',format);
+sum.addEventListener('focus',()=>sum.select());
+$('head').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sum.value=b.dataset.t;format()}});
+$('codes').addEventListener('change',codes);
+const start=d=>{if(d&&'sum' in d){sum.value=d.sum;$('codes').checked=d.codes}format();codes()};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({sum:sum.value,codes:$('codes').checked}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
