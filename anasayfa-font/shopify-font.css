@@ -1,0 +1,62 @@
+/* Hardline ana sayfa — Shopify tarzı yazı tipi
+   Barlow Condensed (dar, italik, büyük harf) yerine Inter (Shopify arayüzünün yazı tipi).
+   Inter'i tema zaten sunuyor (latin + latin-ext, 400–800): yeni font dosyası gerekmez.
+   Kullanım: /css/themes/hardline.css dosyasının SONUNA ekleyin.
+   Kapsam: yalnız ana sayfa (.hl-home). Tüm siteye yaymak için `:has(.hl-home)` kısmını silin. */
+
+body.theme-hardline:has(.hl-home) {
+  --font-display: var(--font-sans);
+  --hl-heading-weight: 700;
+  --hl-heading-size: 28px;
+}
+@media (max-width: 767px) {
+  body.theme-hardline:has(.hl-home) { --hl-heading-size: 22px; }
+}
+
+/* Bölüm başlıkları: düz, normal harf düzeni, hafif sıkı aralık */
+body.theme-hardline:has(.hl-home) :is(.hl-sec-title, .hl-orman-title, .hl-orman-cert h3) {
+  font-style: normal; text-transform: none; line-height: 1.2; letter-spacing: -.02em;
+}
+body.theme-hardline:has(.hl-home) .hl-newsletter-title { font-size: 24px; }
+body.theme-hardline:has(.hl-home) .hl-orman-cert h3 { font-size: 21px; font-weight: 700; }
+body.theme-hardline:has(.hl-home) .hl-orman-cert strong { font-size: 23px; font-weight: 600; letter-spacing: -.02em; }
+body.theme-hardline:has(.hl-home) :is(.hl-orman-steps b, .hl-orman-count b, .hl-coupon-stub b) { font-style: normal; }
+@media (max-width: 767px) {
+  body.theme-hardline:has(.hl-home) .hl-newsletter-title { font-size: 20px; }
+}
+
+/* Menü: Inter daha geniş olduğundan yazı 15 → 13 px */
+body.theme-hardline:has(.hl-home) :is(.hl-nav-link, .hl-nav-cta) {
+  font-size: 13px; font-weight: 600; letter-spacing: -.01em;
+}
+/* Dar masaüstü / tablet: menü tek satırda sığsın */
+@media (max-width: 1279px) {
+  body.theme-hardline:has(.hl-home) :is(.hl-nav-link, .hl-nav-cta) { font-size: 12px; letter-spacing: -.02em; }
+  body.theme-hardline:has(.hl-home) .hl-nav-link { padding: 0 .15rem; gap: 0; }
+}
+@media (max-width: 1179px) {
+  body.theme-hardline:has(.hl-home) :is(.hl-nav-link, .hl-nav-cta) { font-size: 11px; }
+  body.theme-hardline:has(.hl-home) .hl-nav-cta > span:has(> svg):not(:only-child) { display: none; }
+  body.theme-hardline:has(.hl-home) .hl-nav-cta { padding: 0 .75rem; }
+}
+
+/* Düğmeler */
+body.theme-hardline:has(.hl-home) :is(.hl-btn-outline, .hl-sec-link, button.font-display) {
+  font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none;
+}
+@media (max-width: 767px) {
+  body.theme-hardline:has(.hl-home) .hl-btn-outline.hl-view-all { font-size: 13px; }
+}
+
+/* Şablonda .font-display + .italic ile yazılmış yerler (mega menü tanıtım kutusu vb.) */
+body.theme-hardline:has(.hl-home) .font-display { font-style: normal; letter-spacing: -.01em; }
+
+/* Çerez bandı ve pencereleri */
+body.theme-hardline:has(.hl-home) :is(.animate-slide-up, .cc-overlay) :is(h2, h3, button, .cc-body .space-y-3 > div > .flex > span) {
+  font-style: normal; text-transform: none; letter-spacing: -.01em;
+}
+body.theme-hardline:has(.hl-home) .animate-slide-up h3 { font-size: 16px; font-weight: 700; line-height: 1.25; }
+body.theme-hardline:has(.hl-home) .animate-slide-up button { font-size: 13px; font-weight: 600; line-height: 1.2; }
+body.theme-hardline:has(.hl-home) .cc-overlay h2 { font-size: 22px; font-weight: 700; line-height: 1.2; }
+body.theme-hardline:has(.hl-home) .cc-overlay .cc-body .space-y-3 > div > .flex > span:not([class*="bg-primary-100"]) { font-size: 15px; font-weight: 600; line-height: 1.25; }
+body.theme-hardline:has(.hl-home) .cc-overlay .cc-footer .osy-btn-accent { font-size: 15px; font-weight: 600; }
