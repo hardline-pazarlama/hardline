@@ -1,17 +1,24 @@
 // Canlı siteyi yerelde gösterir ve shopify-font.css'i ekler. Çalıştır: node anasayfa-font/onizleme.mjs
+// Neue Haas Grotesk tasarımı: node anasayfa-font/onizleme.mjs haas
 // Salt okunur: GET dışındaki istekler (sepet, sipariş, form) canlı siteye iletilmez.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 
 const SITE = 'https://www.hardlinenutrition.com';
 const PORT = Number(process.env.PORT || 4173);
-const CSS = new URL('./shopify-font.css', import.meta.url);
+const CSS = ['shopify-font.css', ...(process.argv[2] === 'haas' ? ['haas-font.css'] : [])];
+const local = (f) => readFile(new URL('./' + f, import.meta.url));
 
 createServer(async (req, res) => {
   try {
     if (req.url === '/__shopify-font.css') {
       res.writeHead(200, { 'content-type': 'text/css; charset=utf-8', 'cache-control': 'no-store' });
-      return res.end(await readFile(CSS));
+      return res.end(Buffer.concat(await Promise.all(CSS.map(local))));
+    }
+    const font = req.url.match(/^\/__fonts\/([a-z-]+\.woff2)$/);
+    if (font) {
+      res.writeHead(200, { 'content-type': 'font/woff2' });
+      return res.end(await local('fonts/' + font[1]));
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       res.writeHead(403, { 'content-type': 'text/plain; charset=utf-8' });
